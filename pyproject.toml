@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "event-processor"
+version = "0.1.0"
+description = "Async transaction event processing service (FastAPI + Redis Streams + Postgres)."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.115.0",
+  "uvicorn[standard]==0.30.6",
+  "pydantic==2.9.2",
+  "pydantic-settings==2.5.2",
+  "redis==5.0.8",
+  "SQLAlchemy[asyncio]==2.0.35",
+  "asyncpg==0.29.0",
+  "tenacity==9.0.0",
+  "prometheus-client==0.20.0",
+  "orjson==3.10.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.3",
+  "pytest-asyncio==0.24.0",
+  "aiosqlite==0.20.0",
+  "httpx==0.27.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.ruff]
+line-length = 100
